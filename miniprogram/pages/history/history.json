@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "feedback-bar": "/components/feedback-bar/feedback-bar"
+  },
+  "navigationBarTitleText": "旺的开盒记录",
+  "enablePullDownRefresh": true
+}

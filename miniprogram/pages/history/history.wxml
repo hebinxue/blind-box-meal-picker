@@ -1,0 +1,64 @@
+<view class="history-page">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view
+      wx:for="{{filters}}"
+      wx:key="value"
+      class="filter-tab {{currentFilter === item.value ? 'active' : ''}}"
+      bindtap="onFilterTap"
+      data-value="{{item.value}}"
+    >
+      {{item.label}}
+      <text wx:if="{{item.count !== undefined}}">({{item.count}})</text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stats" wx:if="{{total > 0}}">
+    <text class="stats-text">共开盒 <text class="stats-num">{{total}}</text> 次</text>
+  </view>
+
+  <!-- 历史列表 -->
+  <scroll-view scroll-y class="history-list" wx:if="{{dateGroups.length > 0}}">
+    <view wx:for="{{dateGroups}}" wx:key="label" class="date-section">
+      <view class="date-header">
+        <text class="date-label">{{item.label}}</text>
+        <text class="date-count">{{item.items.length}}次</text>
+      </view>
+
+      <view wx:for="{{item.items}}" wx:for-item="record" wx:key="_id" class="history-card">
+        <text class="record-emoji">{{record.dishEmoji}}</text>
+        <view class="record-info">
+          <text class="record-name">{{record.dishName}}</text>
+          <text class="record-category">{{record.categoryName}}</text>
+          <text class="record-time">{{record.drawTimeText}}</text>
+        </view>
+        <view class="record-actions">
+          <feedback-bar
+            feedback="{{record.feedback}}"
+            recordId="{{record._id}}"
+            bind:change="onFeedbackChange"
+          />
+          <view class="delete-btn" bindtap="onDeleteRecord" data-record="{{record}}">
+            <text>✕</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{loadingMore}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && dateGroups.length > 0}}">
+      <text>—— 已经到底了 ——</text>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{dateGroups.length === 0 && !loading}}">
+    <text class="empty-emoji">📭</text>
+    <text class="empty-title">周旺还没开过盲盒哦</text>
+    <text class="empty-sub">何缤雪快来帮他开第一个！</text>
+    <button class="empty-btn" bindtap="goOpenBox">去开盒 🎁</button>
+  </view>
+</view>

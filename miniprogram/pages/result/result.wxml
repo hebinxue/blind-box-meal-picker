@@ -1,0 +1,34 @@
+<view class="result-page">
+  <!-- 彩纸飘落 -->
+  <view class="confetti-container">
+    <view wx:for="{{confetti}}" wx:key="index" class="confetti"
+      style="left: {{item.x}}%; animation-delay: {{item.delay}}s; background: {{item.color}}; width: {{item.size}}rpx; height: {{item.size}}rpx;">
+    </view>
+  </view>
+
+  <!-- 结果卡片 -->
+  <view class="result-card">
+    <text class="result-label">🎊 命运的安排是...</text>
+
+    <view class="result-dish">
+      <text class="result-emoji">{{dish.emoji}}</text>
+      <text class="result-name">{{dish.name}}</text>
+      <text class="result-category">{{dish.categoryName}}</text>
+    </view>
+
+    <text class="result-msg">周旺，今天就吃这个吧！</text>
+    <text class="result-sub">何缤雪帮你选的哦 💕</text>
+
+    <!-- 按钮 -->
+    <view class="result-buttons">
+      <button class="btn-accept" bindtap="onAccept">
+        就吃这个！✅
+      </button>
+      <button class="btn-redraw" bindtap="onRedraw">
+        再抽一次 🔄
+      </button>
+    </view>
+
+    <text class="back-link" bindtap="onBack">← 回首页</text>
+  </view>
+</view>

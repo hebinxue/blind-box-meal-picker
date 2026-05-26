@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "blind-box": "/components/blind-box/blind-box",
+    "category-filter": "/components/category-filter/category-filter"
+  },
+  "navigationBarTitleText": "何缤雪 ❤️ 周旺"
+}

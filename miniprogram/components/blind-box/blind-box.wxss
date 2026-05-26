@@ -1,0 +1,116 @@
+.blind-box-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* 发光效果 */
+.glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,107,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.glow.active {
+  opacity: 1;
+  animation: glowPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* 盒子 */
+.box-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.box-wrapper.idle {
+  animation: float 3s ease-in-out infinite;
+}
+
+.box-wrapper.shaking {
+  animation: shake 0.8s ease-in-out;
+}
+
+/* 盒盖 */
+.box-lid {
+  width: 90%;
+  height: 30%;
+  background: linear-gradient(180deg, #FF8E8E, #FF6B6B);
+  border-radius: 20rpx 20rpx 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  position: relative;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.box-lid.open {
+  transform: translateY(-120rpx) rotate(-15deg);
+  opacity: 0;
+}
+
+.lid-text {
+  font-size: 48rpx;
+}
+
+/* 盒身 */
+.box-body {
+  width: 85%;
+  height: 55%;
+  background: linear-gradient(180deg, #FF6B6B, #E55A5A);
+  border-radius: 0 0 20rpx 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(255, 107, 107, 0.3);
+  border-top: 4rpx dashed rgba(255,255,255,0.3);
+}
+
+.box-question {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #FFF;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2);
+}
+
+/* 揭晓 */
+.reveal {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.reveal.show {
+  animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.reveal-emoji {
+  font-size: 140rpx;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-12rpx); }
+  20% { transform: translateX(12rpx); }
+  30% { transform: translateX(-10rpx); }
+  40% { transform: translateX(10rpx); }
+  50% { transform: translateX(-8rpx); }
+  60% { transform: translateX(8rpx); }
+  70% { transform: translateX(-5rpx); }
+  80% { transform: translateX(5rpx); }
+  90% { transform: translateX(-2rpx); }
+}

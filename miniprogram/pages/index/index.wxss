@@ -1,0 +1,142 @@
+.index-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 60rpx;
+}
+
+/* Banner */
+.banner {
+  width: 100%;
+  background: linear-gradient(180deg, #FF6B6B 0%, #FF8E8E 100%);
+  padding: 40rpx 24rpx 36rpx;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-hearts {
+  margin-bottom: 8rpx;
+}
+
+.heart {
+  font-size: 36rpx;
+  position: absolute;
+  animation: float 3s ease-in-out infinite;
+}
+.h1 { left: 10%; top: 20%; animation-delay: 0s; }
+.h2 { right: 15%; top: 30%; animation-delay: 0.5s; }
+.h3 { left: 50%; top: 10%; animation-delay: 1s; }
+
+.banner-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #FFF;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.banner-sub {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.85);
+}
+
+/* 问候语 */
+.greeting {
+  width: 100%;
+  text-align: center;
+  padding: 24rpx;
+  font-size: 30rpx;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* 初始化提示 */
+.init-banner {
+  margin: 0 40rpx 16rpx;
+  padding: 24rpx 32rpx;
+  background: #FFF9E6;
+  border: 2rpx solid #FFD666;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.init-text {
+  font-size: 24rpx;
+  color: #8C6D00;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.init-btn {
+  background: linear-gradient(135deg, #FFB347, #FF8E53);
+  color: #FFF;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  padding: 16rpx 40rpx;
+  border: none;
+  display: inline-block;
+}
+
+/* 盲盒区域 */
+.box-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+}
+
+/* 开盒按钮 */
+.btn-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 40rpx;
+}
+
+.open-btn {
+  width: 440rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  border-radius: 50rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseGlow 2s ease-in-out infinite;
+  box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.4);
+}
+
+.open-btn:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.btn-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FFF;
+}
+
+.hint-text {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+}
+
+/* 连续天数 */
+.streak {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.streak-num {
+  color: var(--color-secondary);
+  font-weight: bold;
+  font-size: 32rpx;
+}

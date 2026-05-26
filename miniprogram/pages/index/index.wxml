@@ -1,0 +1,47 @@
+<view class="index-page">
+  <!-- 顶部 Banner -->
+  <view class="banner">
+    <view class="banner-hearts">
+      <text class="heart h1">❤️</text>
+      <text class="heart h2">✨</text>
+      <text class="heart h3">💕</text>
+    </view>
+    <text class="banner-title">何缤雪 ✨ 周旺 的专属盲盒</text>
+    <text class="banner-sub">解决选择困难症的终极武器 🎯</text>
+  </view>
+
+  <!-- 问候语 -->
+  <view class="greeting">
+    <text>{{greeting}}</text>
+  </view>
+
+  <!-- 首次初始化提示 -->
+  <view class="init-banner" wx:if="{{!dbReady}}">
+    <text class="init-text">首次使用，点击初始化菜品数据</text>
+    <button class="init-btn" bindtap="onInitDb">🍳 初始化菜谱</button>
+  </view>
+
+  <!-- 分类筛选 -->
+  <category-filter
+    categories="{{categoriesWithCount}}"
+    bind:change="onFilterChange"
+  />
+
+  <!-- 盲盒 -->
+  <view class="box-area">
+    <blind-box state="idle" size="{{400}}" />
+  </view>
+
+  <!-- 开盒按钮 -->
+  <view class="btn-area">
+    <button class="open-btn" bindtap="onOpenBox">
+      <text class="btn-text">🎁 开盒！</text>
+    </button>
+    <text class="hint-text">选好分类，点我帮周旺决定~</text>
+  </view>
+
+  <!-- 连续天数 -->
+  <view class="streak" wx:if="{{streak > 1}}">
+    <text>已连续使用 <text class="streak-num">{{streak}}</text> 天 🔥</text>
+  </view>
+</view>

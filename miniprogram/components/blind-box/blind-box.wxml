@@ -1,0 +1,21 @@
+<view class="blind-box-container" style="width: {{size}}rpx; height: {{size}}rpx;">
+  <!-- 发光背景 -->
+  <view class="glow {{state === 'glowing' || state === 'opening' ? 'active' : ''}}"></view>
+
+  <!-- 盒子主体动画 -->
+  <view class="box-wrapper {{state}}">
+    <!-- 盒盖 -->
+    <view class="box-lid {{state === 'opening' || state === 'revealed' ? 'open' : ''}}">
+      <text class="lid-text">🎀</text>
+    </view>
+    <!-- 盒身 -->
+    <view class="box-body">
+      <text class="box-question">?</text>
+    </view>
+  </view>
+
+  <!-- 揭晓的菜品（在盒子上方） -->
+  <view class="reveal {{state === 'revealed' ? 'show' : ''}}" wx:if="{{dish}}">
+    <text class="reveal-emoji">{{dish.emoji}}</text>
+  </view>
+</view>

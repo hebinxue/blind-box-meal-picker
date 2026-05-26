@@ -1,0 +1,23 @@
+<scroll-view scroll-x class="filter-scroll" enable-flex>
+  <!-- "全部" 选项 -->
+  <view
+    class="filter-chip {{selectAll ? 'active' : ''}}"
+    bindtap="onSelectAll"
+  >
+    <text class="chip-emoji">🎯</text>
+    <text class="chip-name">全部</text>
+  </view>
+
+  <!-- 各分类 -->
+  <view
+    wx:for="{{categories}}"
+    wx:key="_id"
+    class="filter-chip {{item.selected ? 'active' : ''}}"
+    bindtap="onToggle"
+    data-id="{{item._id}}"
+  >
+    <text class="chip-emoji">{{item.emoji}}</text>
+    <text class="chip-name">{{item.name}}</text>
+    <text class="chip-count" wx:if="{{item.dishCount > 0}}">{{item.dishCount}}</text>
+  </view>
+</scroll-view>

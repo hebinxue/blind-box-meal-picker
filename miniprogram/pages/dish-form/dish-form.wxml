@@ -1,0 +1,55 @@
+<view class="form-page">
+  <!-- 菜品名称 -->
+  <view class="form-group">
+    <view class="form-label">菜品名称</view>
+    <input
+      class="form-input"
+      placeholder="输入菜品名称"
+      value="{{name}}"
+      bindinput="onNameInput"
+      maxlength="20"
+    />
+  </view>
+
+  <!-- 选择 Emoji -->
+  <view class="form-group">
+    <view class="form-label">选择图标</view>
+    <view class="selected-emoji" wx:if="{{emoji}}">
+      <text class="big-emoji">{{emoji}}</text>
+    </view>
+    <view class="emoji-grid">
+      <view
+        wx:for="{{emojiList}}"
+        wx:key="*this"
+        class="emoji-item {{emoji === item ? 'selected' : ''}}"
+        bindtap="onEmojiSelect"
+        data-emoji="{{item}}"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择分类 -->
+  <view class="form-group">
+    <view class="form-label">所属分类</view>
+    <picker
+      range="{{categoryNames}}"
+      value="{{categoryIndex}}"
+      bindchange="onCategoryChange"
+    >
+      <view class="form-picker">
+        <text wx:if="{{categoryNames[categoryIndex]}}">{{categoryEmojis[categoryIndex]}} {{categoryNames[categoryIndex]}}</text>
+        <text wx:else class="placeholder">请选择分类</text>
+        <text class="picker-arrow">▸</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="form-footer">
+    <button class="btn-save" bindtap="onSave" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存'}}
+    </button>
+  </view>
+</view>

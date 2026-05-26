@@ -1,0 +1,36 @@
+<view class="draw-page">
+  <!-- 星光粒子背景 -->
+  <view class="star-field">
+    <view wx:for="{{stars}}" wx:key="index" class="star"
+      style="left: {{item.x}}%; top: {{item.y}}%; animation-delay: {{item.delay}}s; animation-duration: {{item.duration}}s;">
+    </view>
+  </view>
+
+  <!-- 动画阶段提示 -->
+  <view class="stage-text {{showStageText ? 'visible' : ''}}">
+    <text>{{loadingText}}</text>
+  </view>
+
+  <!-- 盲盒 -->
+  <view class="box-container">
+    <blind-box
+      state="{{boxState}}"
+      dish="{{dish}}"
+      size="{{440}}"
+      bind:complete="onRevealComplete"
+    />
+  </view>
+
+  <!-- 菜品名称 -->
+  <view class="dish-name {{showDishName ? 'visible' : ''}}" wx:if="{{dish}}">
+    <text class="dish-emoji-large">{{dish.emoji}}</text>
+    <text class="dish-name-text">{{dish.name}}</text>
+    <text class="dish-category">{{dish.categoryName}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions {{showActions ? 'visible' : ''}}">
+    <text class="congrat-text">周旺，今天就吃这个吧！</text>
+    <button class="btn-result" bindtap="onViewResult">🎉 查看结果</button>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+<view class="feedback-bar">
+  <view class="feedback-btn like {{feedback === 'like' ? 'active' : ''}}" bindtap="onLike">
+    <text>{{feedback === 'like' ? '😍' : '👍'}}</text>
+  </view>
+  <view class="feedback-btn dislike {{feedback === 'dislike' ? 'active' : ''}}" bindtap="onDislike">
+    <text>{{feedback === 'dislike' ? '😫' : '👎'}}</text>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/draw/draw",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/manage/manage",
+    "pages/dish-form/dish-form"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTitleText": "何缤雪 ❤️ 周旺的盲盒",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B6B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "开盒",
+        "iconPath": "images/icons/tab-home.png",
+        "selectedIconPath": "images/icons/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "旺的记录",
+        "iconPath": "images/icons/tab-history.png",
+        "selectedIconPath": "images/icons/tab-history-active.png"
+      },
+      {
+        "pagePath": "pages/manage/manage",
+        "text": "菜谱",
+        "iconPath": "images/icons/tab-manage.png",
+        "selectedIconPath": "images/icons/tab-manage-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

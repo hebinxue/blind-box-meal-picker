@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "blind-box": "/components/blind-box/blind-box"
+  },
+  "navigationBarTitleText": "正在开盒...",
+  "navigationStyle": "custom"
+}

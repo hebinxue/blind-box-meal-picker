@@ -1,0 +1,56 @@
+<view class="manage-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索菜品..."
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+  </view>
+
+  <!-- 菜品列表 -->
+  <scroll-view scroll-y class="dish-list" wx:if="{{categoryGroups.length > 0}}">
+    <view wx:for="{{categoryGroups}}" wx:key="categoryName" class="category-section">
+      <view class="section-header" bindtap="onSectionToggle" data-name="{{item.categoryName}}">
+        <view class="section-title">
+          <text class="section-emoji">{{item.emoji}}</text>
+          <text class="section-name">{{item.categoryName}}</text>
+          <text class="section-count">({{item.dishes.length}})</text>
+        </view>
+        <text class="section-arrow {{item.collapsed ? '' : 'expanded'}}">▾</text>
+      </view>
+
+      <view class="section-dishes {{item.collapsed ? 'collapsed' : ''}}">
+        <view
+          wx:for="{{item.dishes}}"
+          wx:for-item="dish"
+          wx:key="_id"
+          class="dish-item"
+          bindlongpress="onDishLongPress"
+          data-dish="{{dish}}"
+        >
+          <text class="dish-emoji">{{dish.emoji}}</text>
+          <text class="dish-name">{{dish.name}}</text>
+          <view class="dish-actions">
+            <text class="action-edit" bindtap="onEditTap" data-id="{{dish._id}}">编辑</text>
+            <text class="action-delete" bindtap="onDeleteTap" data-id="{{dish._id}}" data-name="{{dish.name}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{categoryGroups.length === 0 && !loading}}">
+    <text class="empty-emoji">📋</text>
+    <text class="empty-text">菜谱空空如也</text>
+    <text class="empty-sub">点击右下角 + 添加第一道菜吧~</text>
+  </view>
+
+  <!-- FAB -->
+  <view class="fab" bindtap="onAddTap">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

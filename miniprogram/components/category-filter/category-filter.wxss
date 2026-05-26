@@ -1,0 +1,49 @@
+.filter-scroll {
+  white-space: nowrap;
+  padding: 16rpx 24rpx;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 28rpx;
+  margin-right: 16rpx;
+  background: #FFF;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+
+.filter-chip:active {
+  transform: scale(0.95);
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  color: #FFF;
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 107, 0.3);
+}
+
+.chip-emoji {
+  font-size: 28rpx;
+}
+
+.chip-name {
+  font-weight: 500;
+}
+
+.chip-count {
+  background: rgba(0,0,0,0.08);
+  border-radius: 20rpx;
+  padding: 2rpx 12rpx;
+  font-size: 20rpx;
+  min-width: 32rpx;
+  text-align: center;
+}
+
+.filter-chip.active .chip-count {
+  background: rgba(255,255,255,0.3);
+}

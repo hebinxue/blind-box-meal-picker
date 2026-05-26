@@ -1,0 +1,26 @@
+.feedback-bar {
+  display: flex;
+  gap: 12rpx;
+}
+
+.feedback-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  font-size: 28rpx;
+  transition: all 0.2s ease;
+}
+
+.feedback-btn:active { transform: scale(0.9); }
+
+.feedback-btn.active.like {
+  background: #FFF0F0;
+}
+
+.feedback-btn.active.dislike {
+  background: #F0F0F0;
+}
